@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Scratch For Jyoti 🎁</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;background:#000;overflow:hidden;font-family:'Poppins',sans-serif;display:flex;align-items:center;justify-content:center}
+.bg{position:fixed;inset:0;z-index:1;background:radial-gradient(circle at center,#1a0a2e 0%,#000 100%)}
+.stars{position:fixed;inset:0;z-index:2}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:twinkle 3s infinite}
+@keyframes twinkle{0%,100%{opacity:0.3}50%{opacity:1}}
+.card-container{position:relative;z-index:10;width:90%;max-width:420px;aspect-ratio:1/1.4}
+.card{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;box-shadow:0 0 60px #ffd93d,0 20px 60px rgba(0,0,0,0.8);border:5px solid #ffd93d}
+.hidden-content{position:absolute;inset:0;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center}
+.hidden-photo{width:160px;height:160px;border-radius:50%;border:6px solid #ffd93d;box-shadow:0 0 40px #ffd93d;margin-bottom:20px;overflow:hidden;animation:photoGlow 2s ease-in-out infinite}
+@keyframes photoGlow{0%,100%{box-shadow:0 0 40px #ffd93d}50%{box-shadow:0 0 70px #ffd93d,0 0 100px #ff69b4}}
+.hidden-photo img{width:100%;height:100%;object-fit:cover}
+.hidden-title{font-family:'Dancing Script',cursive;font-size:2.8rem;color:#fff;text-shadow:0 0 30px #fff;margin-bottom:10px}
+.hidden-name{font-size:2.3rem;color:#ffd93d;text-shadow:0 0 30px #ffd93d;font-weight:700;margin-bottom:15px}
+.hidden-msg{font-size:1rem;color:#fff;line-height:1.7;text-shadow:0 0 10px rgba(255,255,255,0.5)}
+.heart-row{font-size:2.2rem;margin-top:15px;animation:heartBeat 1.5s ease-in-out infinite}
+@keyframes heartBeat{0%,100%{transform:scale(1)}25%{transform:scale(1.2)}}
+#scratchCanvas{position:absolute;inset:0;z-index:5;cursor:grab;touch-action:none}
+#scratchCanvas:active{cursor:grabbing}
+.instruction{position:fixed;top:25px;left:50%;transform:translateX(-50%);z-index:20;background:rgba(255,217,61,0.25);backdrop-filter:blur(20px);padding:18px 35px;border-radius:30px;border:3px solid #ffd93d;box-shadow:0 0 40px #ffd93d;animation:pulse 2s ease-in-out infinite;text-align:center;width:90%;max-width:380px}
+@keyframes pulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.05)}}
+.instruction h2{font-family:'Dancing Script',cursive;font-size:2rem;color:#ffd93d;text-shadow:0 0 20px #ffd93d;margin-bottom:5px}
+.instruction p{color:#fff;font-size:0.95rem}
+.progress-bar{width:100%;height:8px;background:rgba(255,255,255,0.2);border-radius:10px;margin:10px auto 0;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#ffd93d,#ff69b4);border-radius:10px;width:0%;transition:width 0.3s ease;box-shadow:0 0 15px #ffd93d}
+.celebration{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:200;background:rgba(0,0,0,0.98);animation:fadeIn 1s ease}
+.celebration.show{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.celebration-content{text-align:center;animation:zoomIn 1.5s ease}
+@keyframes zoomIn{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.big-cake{font-size:14rem;line-height:1;filter:drop-shadow(0 0 80px #ff69b4);animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+.final-text{font-family:'Dancing Script',cursive;font-size:3.5rem;color:#fff;text-shadow:0 0 50px #ff69b4,0 0 100px #ff1493;margin:25px 0}
+.firework{position:fixed;width:8px;height:8px;border-radius:50%;animation:explode 2s ease-out forwards;z-index:250}
+@keyframes explode{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+.heart-rain{position:fixed;font-size:2.5rem;animation:heartFall 4s linear forwards;z-index:150;pointer-events:none}
+@keyframes heartFall{0%{transform:translateY(-100px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+@media (max-width:480px){.instruction h2{font-size:1.6rem}.instruction p{font-size:0.85rem}.hidden-title{font-size:2.2rem}.hidden-name{font-size:2rem}.hidden-photo{width:130px;height:130px}.big-cake{font-size:10rem}.final-text{font-size:2.8rem}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="stars" id="stars"></div>
+<audio id="bdayAudio" loop preload="auto"><source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7f6c0e9a37.mp3" type="audio/mpeg"></audio>
+
+<div class="instruction" id="instruction">
+<h2>✨ Scratch To Reveal ✨</h2>
+<p>Use your finger to scratch the card</p>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div class="card-container">
+<div class="card" id="card">
+<div class="hidden-content">
+<div class="hidden-photo">
+<img src="https://placehold.co/300x300/ff69b4/fff?text=Cutie+👑" alt="Cutie">
+</div>
+<div class="hidden-title">Happy Birthday</div>
+<div class="hidden-name">JYOTU 👑</div>
+<div class="hidden-msg">You are not just a year older today<br>You are a year more beautiful<br>A year more powerful<br>A year more YOU ❤️</div>
+<div class="heart-row">💖 💕 💖</div>
+</div>
+<canvas id="scratchCanvas"></canvas>
+</div>
+</div>
+
+<div class="celebration" id="celebration">
+<div class="celebration-content">
+<div class="big-cake">🎂</div>
+<div class="final-text">SURPRISE REVEALED!</div>
+<div style="color:#ffd93d;font-size:1.8rem;text-shadow:0 0 30px #ffd93d;font-weight:700;">happy birthaday jyotu 🎂 <br> May all your dreams come true ❤️ <br> Stay happy always 💕 <br> Keep smilling always 😘<br>You Are My Everything ❤️</div>
+</div>
+</div>
+
+<script>
+// Stars background
+for(let i=0;i<100;i++){
+const star=document.createElement('div');
+star.classList.add('star');
+star.style.left=Math.random()*100+'%';
+star.style.top=Math.random()*100+'%';
+star.style.animationDelay=Math.random()*3+'s';
+document.getElementById('stars').appendChild(star);
+}
+
+const canvas=document.getElementById('scratchCanvas');
+const ctx=canvas.getContext('2d');
+const card=document.getElementById('card');
+let isDrawing=false;
+let celebrationTriggered=false;
+let canvasReady=false;
+
+function initCanvas(){
+if(canvasReady) return;
+const rect=card.getBoundingClientRect();
+if(rect.width === 0 || rect.height === 0){
+setTimeout(initCanvas, 100);
+return;
+}
+canvas.width=rect.width;
+canvas.height=rect.height;
+const gradient=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+gradient.addColorStop(0,'#ffd93d');
+gradient.addColorStop(0.5,'#ffaa00');
+gradient.addColorStop(1,'#ffd93d');
+ctx.fillStyle=gradient;
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle='rgba(255,255,255,0.15)';
+for(let i=0;i<3000;i++){
+ctx.fillRect(Math.random()*canvas.width,Math.random()*canvas.height,2,2);
+}
+ctx.fillStyle='#000';
+ctx.font='bold 28px Poppins';
+ctx.textAlign='center';
+ctx.textBaseline='middle';
+ctx.fillText('SCRATCH HERE',canvas.width/2,canvas.height/2-15);
+ctx.font='18px Poppins';
+ctx.fillText('👇 Use your finger 👇',canvas.width/2,canvas.height/2+15);
+canvasReady=true;
+}
+
+window.addEventListener('load', initCanvas);
+setTimeout(initCanvas, 500);
+
+function getPos(e){
+const rect=canvas.getBoundingClientRect();
+const x=(e.clientX||e.touches[0].clientX)-rect.left;
+const y=(e.clientY||e.touches[0].clientY)-rect.top;
+return {x,y};
+}
+
+function scratch(e){
+if(!isDrawing||celebrationTriggered||!canvasReady)return;
+e.preventDefault();
+const pos=getPos(e);
+ctx.globalCompositeOperation='destination-out';
+ctx.beginPath();
+ctx.arc(pos.x,pos.y,35,0,Math.PI*2);
+ctx.fill();
+checkProgress();
+}
+
+function checkProgress(){
+const imageData=ctx.getImageData(0,0,canvas.width,canvas.height);
+let transparent=0;
+for(let i=3;i<imageData.data.length;i+=4){
+if(imageData.data[i]===0)transparent++;
+}
+const percent=(transparent/(canvas.width*canvas.height))*100;
+document.getElementById('progressFill').style.width=percent+'%';
+if(percent>55&&!celebrationTriggered){
+celebrationTriggered=true;
+revealSurprise();
+}
+}
+
+function revealSurprise(){
+document.getElementById('instruction').style.display='none';
+document.getElementById('bdayAudio').play().catch(e=>{});
+setTimeout(()=>{
+canvas.style.transition='opacity 1s ease';
+canvas.style.opacity='0';
+setTimeout(()=>{
+document.getElementById('celebration').classList.add('show');
+createFireworks();
+createHearts();
+},1000);
+},1500);
+}
+
+function createFireworks(){
+const colors=['#ff69b4','#ffd93d','#ff1493','#fff','#00f2fe'];
+for(let j=0;j<20;j++){
+setTimeout(()=>{
+const x=Math.random()*window.innerWidth;
+const y=Math.random()*window.innerHeight*0.8;
+for(let i=0;i<70;i++){
+const f=document.createElement('div');
+f.classList.add('firework');
+f.style.left=x+'px';
+f.style.top=y+'px';
+f.style.background=colors[Math.floor(Math.random()*colors.length)];
+f.style.boxShadow=`0 0 25px ${f.style.background}`;
+const angle=(Math.PI*2*i)/70;
+const dist=Math.random()*300+150;
+f.style.setProperty('--dx',Math.cos(angle)*dist+'px');
+f.style.setProperty('--dy',Math.sin(angle)*dist+'px');
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),2000);
+}
+},j*200);
+}}
+
+function createHearts(){
+for(let i=0;i<120;i++){
+setTimeout(()=>{
+const h=document.createElement('div');
+h.classList.add('heart-rain');
+h.textContent=['💖','💕','💗','💝','💘','❤️','✨'][Math.floor(Math.random()*7)];
+h.style.left=Math.random()*100+'vw';
+h.style.animationDelay=Math.random()*2+'s';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),4000);
+},i*30);
+}}
+
+canvas.addEventListener('mousedown',(e)=>{isDrawing=true;scratch(e)});
+canvas.addEventListener('mouseup',()=>{isDrawing=false});
+canvas.addEventListener('mousemove',scratch);
+canvas.addEventListener('touchstart',(e)=>{isDrawing=true;scratch(e)});
+canvas.addEventListener('touchend',()=>{isDrawing=false});
+canvas.addEventListener('touchmove',scratch);
+
+document.body.addEventListener('touchstart',()=>{
+document.getElementById('bdayAudio').play().catch(e=>{});
+},{once:true});
+</script>
+</body>
+</html>
